@@ -155,7 +155,26 @@ endif()
 
 install(TARGETS g1_audio_client_example)
 
+add_library(ros2_b2_sport_client ${CMAKE_CURRENT_SOURCE_DIR}/src/common/ros2_b2_sport_client.cpp)
+ament_target_dependencies(ros2_b2_sport_client ${DEPENDENCY_LIST})
+target_include_directories(ros2_b2_sport_client PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>
+)
 
+install(
+  TARGETS ros2_b2_sport_client
+  EXPORT ros2_b2_sport_client
+  DESTINATION lib
+)
+
+install(
+  DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/
+  DESTINATION include
+)
+
+ament_export_targets(ros2_b2_sport_client HAS_LIBRARY_TARGET)
+ament_export_include_directories(include)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
